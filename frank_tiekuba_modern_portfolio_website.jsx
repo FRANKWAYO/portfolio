@@ -1,9 +1,77 @@
+import { useEffect, useState } from 'react';
+
 export default function FrankTiekubaPortfolio() {
   const contact = {
     email: 'stigiwayo@gmail.com',
     phone: '+233 53 582 0190',
     linkedin: 'https://www.linkedin.com/in/Frank-Tiekuba',
     github: 'https://github.com/FRANKWAYO',
+  };
+
+  const [assignments, setAssignments] = useState([
+    { id: 1, title: 'Networking Lab Report', course: 'Data Communications', due: '2026-07-22', priority: 'High', completed: false },
+    { id: 2, title: 'Database Assignment', course: 'Database Systems', due: '2026-07-24', priority: 'Medium', completed: false },
+    { id: 3, title: 'System Analysis Presentation', course: 'Software Engineering', due: '2026-07-26', priority: 'High', completed: false },
+    { id: 4, title: 'Research Summary', course: 'Computer Security', due: '2026-07-28', priority: 'Low', completed: false },
+  ]);
+  const [weatherSummary, setWeatherSummary] = useState({
+    icon: '⛅',
+    title: 'Checking weather for ATU…',
+    detail: 'Preparing a smart reminder for your study day.',
+  });
+  const [weatherLoading, setWeatherLoading] = useState(true);
+
+  const getDaysRemaining = (dateString) => {
+    const today = new Date();
+    const target = new Date(dateString);
+    return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+  };
+
+  const pendingAssignments = assignments.filter((assignment) => !assignment.completed);
+  const dueSoonCount = pendingAssignments.filter((assignment) => getDaysRemaining(assignment.due) <= 2).length;
+  const nextAssignment = [...pendingAssignments].sort((a, b) => getDaysRemaining(a.due) - getDaysRemaining(b.due))[0];
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=5.6037&longitude=-0.1870&current=temperature_2m,weather_code&timezone=auto');
+        const data = await response.json();
+        const code = data?.current?.weather_code;
+        const temperature = data?.current?.temperature_2m;
+
+        if (code === undefined || code === null) {
+          throw new Error('Weather unavailable');
+        }
+
+        const weatherMap = {
+          clear: { icon: '☀️', title: 'Bright ATU campus day', detail: `It is ${temperature}°C outside. This is a great time to clear your workload.` },
+          cloudy: { icon: '☁️', title: 'Cloudy skies over ATU', detail: 'A calm day for focused study. Keep your plans flexible if the weather shifts.' },
+          rainy: { icon: '🌦️', title: 'Rain alert for ATU', detail: 'Rain is expected. Keep your charger ready and lean into indoor assignments.' },
+          stormy: { icon: '⛈️', title: 'Stormy weather alert', detail: 'Severe weather is nearby. Prioritize indoor tasks and protect your devices.' },
+        };
+
+        const weatherType = code >= 95 ? 'stormy' : code >= 80 ? 'rainy' : code >= 45 ? 'cloudy' : 'clear';
+        setWeatherSummary(weatherMap[weatherType]);
+      } catch (error) {
+        setWeatherSummary({
+          icon: '🌦️',
+          title: 'Weather reminder ready',
+          detail: 'The tracker will still help you stay on top of your assignments.',
+        });
+      } finally {
+        setWeatherLoading(false);
+      }
+    };
+
+    fetchWeather();
+  }, []);
+
+  const toggleAssignment = (id) => {
+    setAssignments((previousAssignments) =>
+      previousAssignments.map((assignment) =>
+        assignment.id === id ? { ...assignment, completed: !assignment.completed } : assignment
+      )
+    );
   };
 
   const skills = {
@@ -22,6 +90,11 @@ export default function FrankTiekubaPortfolio() {
 
   const projects = [
     {
+      title: 'ATU Smart Assignment Tracker',
+      description:
+        'A project topic focused on building an intelligent assignment tracking system for Accra Technical University students, with reminders and weather-informed study planning.',
+    },
+    {
       title: 'ERPNext Enterprise Deployment',
       description:
         'Full-cycle deployment and configuration of ERPNext for enterprise workflow automation, financial setup, and system administration using Docker and Linux infrastructure.',
@@ -37,9 +110,9 @@ export default function FrankTiekubaPortfolio() {
         'Integrated network switch monitoring and real-time visualization dashboards using Grafana and Cacti for infrastructure performance analytics.',
     },
     {
-      title: 'Telemedicine Platform',
+      title: 'Secure Telemedicine Platform in ATU',
       description:
-        'Developed a healthcare-focused telemedicine platform aimed at improving regional healthcare accessibility and digital communication.',
+        'Developed the Secare telemedicine platform for Accra Technical University, enabling remote healthcare consultations, appointment management, and digital patient support.',
     },
   ];
 
@@ -212,7 +285,7 @@ export default function FrankTiekubaPortfolio() {
               <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-8">
                 <h3 className="text-2xl font-bold text-red-500 mb-3">HND Computer Science</h3>
                 <p className="text-gray-300">Accra Technical University</p>
-                <p className="text-gray-400 mt-3">GPA: 3.40</p>
+                <p className="text-gray-400 mt-3"></p>
               </div>
             </div>
           </div>
