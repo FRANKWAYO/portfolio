@@ -19,6 +19,10 @@
         from { opacity: 0; transform: translateX(-30px); }
         to { opacity: 1; transform: translateX(0); }
       }
+      @keyframes slideInRight {
+        from { opacity: 0; transform: translateX(30px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
       @keyframes glow {
         0%, 100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); }
         50% { box-shadow: 0 0 40px rgba(239, 68, 68, 0.5); }
@@ -27,11 +31,61 @@
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-10px); }
       }
-      .animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
-      .animate-slide-in-left { animation: slideInLeft 0.6s ease-out; }
+      @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 15px rgba(248, 113, 113, 0.15); }
+        50% { box-shadow: 0 0 40px rgba(248, 113, 113, 0.35); }
+      }
+      @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .animate-fade-in-up { animation: fadeInUp 0.8s ease-out both; }
+      .animate-slide-in-left { animation: slideInLeft 0.8s ease-out both; }
+      .animate-slide-in-right { animation: slideInRight 0.8s ease-out both; }
+      .animate-glow-pulse { animation: pulseGlow 4s ease-in-out infinite; }
+      .animate-appear { animation: fadeInUp 0.9s ease-out both; }
+      .animate-shimmer {
+        animation: shimmer 3s linear infinite;
+        background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.15), rgba(255,255,255,0.06));
+        background-size: 200% 100%;
+      }
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+      .delay-400 { animation-delay: 0.4s; }
+      .delay-500 { animation-delay: 0.5s; }
       .hover-glow { transition: all 0.3s ease; }
       .hover-glow:hover { box-shadow: 0 0 30px rgba(239, 68, 68, 0.4); }
-      .float-animation { animation: float 3s ease-in-out infinite; }
+      .float-animation { animation: float 3.5s ease-in-out infinite; }
+      .section-entrance { animation: fadeInUp 0.85s ease-out both; }
+      .section-entrance-left { animation: slideInLeft 0.85s ease-out both; }
+      .section-entrance-right { animation: slideInRight 0.85s ease-out both; }
+      .hover-rise { transition: transform 0.25s ease; }
+      .hover-rise:hover { transform: translateY(-6px); }
+
+      @media (max-width: 768px) {
+        .animate-fade-in-up,
+        .animate-slide-in-left,
+        .animate-slide-in-right,
+        .animate-appear,
+        .section-entrance,
+        .section-entrance-left,
+        .section-entrance-right {
+          animation-duration: 0.7s;
+        }
+        .float-animation,
+        .animate-glow-pulse {
+          animation: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
     </style>
   </head>
   <body class="bg-black text-white">
@@ -42,7 +96,7 @@
         const contact = {
           email: 'stigiwayo@gmail.com',
           phone: '+233 535820190',
-          linkedin: 'https://www.linkedin.com/in/Frank-Tiekuba',
+          linkedin: 'https://www.linkedin.com/in/frank-tiekuba-05b27830a',
           github: 'https://github.com/FRANKWAYO',
         };
 
@@ -122,7 +176,7 @@
             'Hyper-V',
             'Tailscale VPN',
           ],
-          enterprise: ['ERPNext', 'DocuSeal', 'Grafana', 'Cacti','Zabbix','odoo','savepage'],
+          enterprise: ['ERPNext', 'DocuSeal', 'Grafana', 'Cacti','Zabbix','odoo','savepage','Mailcow '],
           programming: ['Python', 'PHP', 'JavaScript', 'HTML', 'CSS'],
           databases: ['MySQL', 'PostgreSQL', 'Oracle APEX', 'phpMyAdmin', 'MariaDB'],
         };
@@ -164,16 +218,16 @@
                 </a>
 
                 <nav className="flex flex-wrap items-center gap-3 text-sm md:text-base">
-                  <a href="#about" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
+                  <a href="#about" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 hover-rise animate-appear delay-150">
                     About
                   </a>
-                  <a href="#skills" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
+                  <a href="#skills" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 hover-rise animate-appear delay-200">
                     Skills
                   </a>
-                  <a href="#projects" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
+                  <a href="#projects" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 hover-rise animate-appear delay-250">
                     Projects
                   </a>
-                  <a href="#contact" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
+                  <a href="#contact" className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-gray-200 transition hover:border-red-500/40 hover:bg-red-600/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 hover-rise animate-appear delay-300">
                     Contact
                   </a>
                 </nav>
@@ -187,23 +241,23 @@
                 <div className="absolute right-8 bottom-24 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
 
                 <div className="relative z-10 max-w-7xl mx-auto grid gap-12 lg:grid-cols-2 items-center">
-                  <div className="animate-fade-in-up">
-                    <p className="text-red-500 uppercase tracking-[0.3em] mb-4 text-sm md:text-base font-semibold">
+                  <div className="animate-fade-in-up delay-100">
+                    <p className="text-red-500 uppercase tracking-[0.3em] mb-4 text-sm md:text-base font-semibold animate-appear delay-200">
                       ✦ IT Officer • Systems Administrator • DevOps Engineer
                     </p>
 
-                    <h1 className="text-5xl lg:text-7xl font-bold leading-tight mb-6" style={{fontFamily: 'Poppins'}}>
+                    <h1 className="text-5xl lg:text-7xl font-bold leading-tight mb-6 animate-appear delay-300" style={{fontFamily: 'Poppins'}}>
                       Frank <span className="bg-gradient-to-r from-red-500 via-red-400 to-red-600 bg-clip-text text-transparent">Tiekuba</span>
                     </h1>
 
-                    <p className="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl mb-8">
+                    <p className="text-gray-300 text-lg md:text-xl leading-relaxed max-w-2xl mb-8 animate-appear delay-350">
                       Building secure enterprise systems, Linux infrastructure, automation workflows, and digital transformation platforms for modern organizations.
                     </p>
 
-                    <div className="flex flex-wrap gap-4">
+                    <div className="flex flex-wrap gap-4 animate-appear delay-400">
                       <a
                         href={`mailto:${contact.email}`}
-                        className="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 transition px-8 py-4 rounded-full font-semibold shadow-[0_20px_80px_-40px_rgba(248,113,113,0.9)] hover-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+                        className="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 transition px-8 py-4 rounded-full font-semibold shadow-[0_20px_80px_-40px_rgba(248,113,113,0.9)] hover-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 hover-rise"
                       >
                         📧 Email Me
                       </a>
@@ -219,11 +273,11 @@
                     </div>
                   </div>
 
-                  <div className="flex justify-center animate-slide-in-left" style={{animationDelay: '0.2s'}}>
-                    <div className="w-full max-w-sm rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-950/80 to-slate-900/90 border border-white/10 backdrop-blur-xl p-8 md:p-10 shadow-[0_40px_120px_-60px_rgba(15,23,42,0.9)] transition-all duration-300 hover:-translate-y-2 hover:border-red-500/30 hover-glow float-animation">
+                  <div className="flex justify-center animate-slide-in-right delay-150">
+                    <div className="w-full max-w-sm rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-950/80 to-slate-900/90 border border-white/10 backdrop-blur-xl p-8 md:p-10 shadow-[0_40px_120px_-60px_rgba(15,23,42,0.9)] transition-all duration-300 hover:-translate-y-2 hover:border-red-500/30 hover-glow float-animation animate-glow-pulse hover-rise">
                       <div className="text-center">
-                        <div className="inline-flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-red-500/20 to-red-500/5 text-6xl font-bold text-red-500 mb-6 shadow-inner border border-red-500/20">
-                          FT
+                        <div className="inline-flex h-32 w-32 items-center justify-center rounded-full mb-6 shadow-inner border border-red-500/20 overflow-hidden">
+                          <img src="logo.png?v=1" alt="FT logo" className="h-full w-full object-cover" style={{objectPosition: '50% 60%'}} />
                         </div>
                         <h2 className="text-3xl font-bold mb-3">Infrastructure Specialist</h2>
                         <p className="text-gray-400 leading-8">
@@ -254,8 +308,8 @@
                 </div>
               </section>
 
-              <section id="about" className="px-6 py-20 lg:px-20 bg-white/[0.02] border-y border-white/5">
-                <div className="max-w-5xl mx-auto">
+              <section id="about" className="px-6 py-20 lg:px-20 bg-white/[0.02] border-y border-white/5 section-entrance delay-100">
+                <div className="max-w-5xl mx-auto animate-appear delay-100">
                   <h2 className="text-4xl font-bold mb-8">About Me</h2>
                   <p className="text-gray-300 text-lg leading-9">
                     I am a detail-oriented IT Officer and Systems Administrator with hands-on experience in Linux systems, Docker infrastructure, ERPNext deployment, enterprise automation, and secure networking. Currently serving at the State Interests and Governance Authority (SIGA), I specialize in digital transformation, infrastructure monitoring, virtualization, and enterprise-grade deployments.
@@ -263,23 +317,23 @@
                 </div>
               </section>
 
-              <section id="skills" className="px-6 py-20 lg:px-20">
+              <section id="skills" className="px-6 py-20 lg:px-20 section-entrance delay-150">
                 <div className="max-w-7xl mx-auto">
-                  <h2 className="text-4xl font-bold mb-14" style={{fontFamily: 'Poppins'}}>Technical Skills</h2>
+                  <h2 className="text-4xl font-bold mb-14 animate-appear delay-150" style={{fontFamily: 'Poppins'}}>Technical Skills</h2>
                   <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <SkillCard title="🖥️ Infrastructure" items={skills.infrastructure} />
-                    <SkillCard title="⚙️ Enterprise Systems" items={skills.enterprise} />
-                    <SkillCard title="💻 Programming" items={skills.programming} />
-                    <SkillCard title="🗄️ Databases & Tools" items={skills.databases} />
+                    <SkillCard title="🖥️ Infrastructure" items={skills.infrastructure} delay="200" />
+                    <SkillCard title="⚙️ Enterprise Systems" items={skills.enterprise} delay="300" />
+                    <SkillCard title="💻 Programming" items={skills.programming} delay="400" />
+                    <SkillCard title="🗄️ Databases & Tools" items={skills.databases} delay="500" />
                   </div>
                 </div>
               </section>
 
-              <section id="projects" className="px-6 py-20 lg:px-20 bg-white/[0.02] border-y border-white/5">
+              <section id="projects" className="px-6 py-20 lg:px-20 bg-white/[0.02] border-y border-white/5 section-entrance delay-150">
                 <div className="max-w-7xl mx-auto">
-                  <h2 className="text-4xl font-bold mb-14">Featured Projects</h2>
+                  <h2 className="text-4xl font-bold mb-14 animate-appear delay-150">Featured Projects</h2>
                   <div className="grid lg:grid-cols-2 gap-8">
-                    <div className="lg:col-span-2 bg-white/[0.03] border border-white/10 rounded-3xl p-8 shadow-2xl transition hover:-translate-y-1 hover:border-red-500/50 hover:bg-white/5">
+                    <div className="lg:col-span-2 bg-white/[0.03] border border-white/10 rounded-3xl p-8 shadow-2xl transition hover:-translate-y-1 hover:border-red-500/50 hover:bg-white/5 animate-appear delay-200">
                       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] items-center">
                         <div>
                           <h3 className="text-3xl font-bold mb-4 text-red-500">FRANTECH — Your Trusted IT Partner</h3>
@@ -299,7 +353,7 @@ delivering smarter, faster results for clients.
                           </p>
                         </div>
                         <img
-                          src="flyer.png.png"
+                          src="new-flyer.png"
                           alt="Secare Telemedicine Platform flyer"
                           className="w-full rounded-3xl border border-white/10 shadow-xl object-cover"
                         />
@@ -308,7 +362,7 @@ delivering smarter, faster results for clients.
                     {projects.map((project, index) => (
                       <div
                         key={index}
-                        className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 transition shadow-2xl hover:-translate-y-1 hover:border-red-500/50 hover:bg-white/5"
+                        className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 transition shadow-2xl hover:-translate-y-1 hover:border-red-500/50 hover:bg-white/5 animate-appear delay-300 hover-rise"
                       >
                         <h3 className="text-2xl font-bold mb-4 text-red-500">{project.title}</h3>
                         <p className="text-gray-300 leading-8">{project.description}</p>
@@ -318,7 +372,7 @@ delivering smarter, faster results for clients.
                 </div>
               </section>
 
-              <section className="px-6 py-20 lg:px-20">
+              <section className="px-6 py-20 lg:px-20 section-entrance delay-200">
                 <div className="max-w-5xl mx-auto">
                   <h2 className="text-4xl font-bold mb-14">Experience</h2>
                   <div className="bg-white/[0.03] border border-white/10 rounded-[2rem] p-10 shadow-2xl backdrop-blur-xl">
@@ -339,7 +393,7 @@ delivering smarter, faster results for clients.
                 </div>
               </section>
 
-              <section className="px-6 py-20 lg:px-20 bg-white/[0.02] border-y border-white/5">
+              <section className="px-6 py-20 lg:px-20 bg-white/[0.02] border-y border-white/5 section-entrance delay-200">
                 <div className="max-w-5xl mx-auto">
                   <h2 className="text-4xl font-bold mb-14">Education</h2>
                   <div className="grid md:grid-cols-2 gap-8">
@@ -356,7 +410,7 @@ delivering smarter, faster results for clients.
                 </div>
               </section>
 
-              <section id="contact" className="px-6 py-24 lg:px-20">
+              <section id="contact" className="px-6 py-24 lg:px-20 section-entrance delay-250">
                 <div className="max-w-4xl mx-auto text-center">
                   <h2 className="text-5xl font-bold mb-8">Let’s Build Something Great</h2>
                   <p className="text-gray-300 text-lg leading-8 mb-10">
@@ -385,9 +439,11 @@ delivering smarter, faster results for clients.
         );
       }
 
-      function SkillCard({ title, items }) {
+      function SkillCard({ title, items, delay }) {
+        const delayClass = delay ? `animate-appear delay-${delay}` : '';
+
         return (
-          <div className="bg-white/[0.04] border border-white/10 rounded-[2rem] p-8 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.9)] transition hover:-translate-y-1 hover:border-red-500/40 hover:bg-white/5">
+          <div className={`bg-white/[0.04] border border-white/10 rounded-[2rem] p-8 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.9)] transition hover:-translate-y-1 hover:border-red-500/40 hover:bg-white/5 ${delayClass}`}>
             <h3 className="text-2xl font-bold mb-6 text-red-500">{title}</h3>
             <div className="flex flex-wrap gap-3">
               {items.map((item, index) => (
